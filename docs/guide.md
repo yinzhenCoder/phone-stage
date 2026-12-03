@@ -2,7 +2,7 @@
 
 ## 安装手机同屏
 
-Windows 用户可以直接运行[桌面安装版](https://downloads.msfpswlai.cn/phone-stage/latest/PhoneStage-Desktop-Setup.exe)。选择存放软件的上一级文件夹，安装程序会创建「手机同屏」目录。
+从[产品首页](/)下载并运行 Windows 桌面安装版。选择存放软件的上一级文件夹，安装程序会创建「手机同屏」目录。
 
 [GitHub 发布页](https://github.com/yinzhenCoder/phone-stage/releases/latest)还有适用于管理员的 MSI 和便携 ZIP。使用便携版时，先完整解压再打开 `PhoneStage.exe`。
 

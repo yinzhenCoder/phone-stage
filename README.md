@@ -40,3 +40,5 @@ npm run docs:build
 ```
 
 生成的静态文件在 `docs/.vitepress/dist/`。
+
+发布 GitHub Pages 时，设置 `PHONE_STAGE_GITHUB_PAGES=1` 后运行同一构建命令。GitHub Pages 的下载按钮读取 GitHub Release。
