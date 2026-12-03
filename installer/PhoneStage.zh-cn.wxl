@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization xmlns="http://schemas.microsoft.com/wix/2006/localization" Culture="zh-cn" Codepage="936">
+  <String Id="InstallDirDlgTitle">选择上一级目录</String>
+  <String Id="InstallDirDlgDescription">安装程序会在所选目录中创建「手机同屏」文件夹。</String>
+  <String Id="InstallDirDlgFolderLabel">上一级文件夹：</String>
+</WixLocalization>

@@ -1,0 +1,22 @@
+手机同屏 v1.0.4
+
+1. 双击桌面版 EXE，选择上一级文件夹。安装程序会自动创建「手机同屏」目录。管理员可以使用 MSI，按 Windows 提示授权。目录版 ZIP 解压后可打开 PhoneStage.exe。
+2. 安卓手机开启 USB 调试后接上数据线，点「USB 快速安装 ScreenStream」。若连接了多台，选择本次要安装的手机。也可以点「打开 APK 位置」，把 APK 发到手机手动安装。
+3. 将手机和电脑连到同一 Wi-Fi。打开手机上的 ScreenStream，选择局域网模式并开始共享。
+4. 将手机显示的观看地址填到电脑，点「快速新增」。同一网段和端口下，后续也可以只输 IP 最后一段。
+5. 勾选要展示的手机，双击角色名可改标签，再点「打开演示窗口」。按 F11 可以全屏。
+
+角色外观
+
+「全局标签字号」会同时调整所有角色。每路启用时会自动分配色块。
+在「设置 → 色卡主题」切换深柔、柔和和浅柔，或编辑并保存一套 4–8 色的自定义色卡。
+切换主题会立即把色卡应用到所有角色。之后可选中某一路，单独修改它的色块。
+
+常用说明
+
+通过观看地址加入的 ScreenStream 支持在浏览器最小化后继续播放。使用 Edge 或 Chrome 可另外打开独立观看页。
+ScreenStream 的日常投屏不需要开启安卓开发者选项。「设置 → 显示安卓调试投屏」可显示可选的 scrcpy 功能，使用该功能时需要选择另备的 scrcpy。USB 安装所需的 ADB 已随 MSI 提供。
+
+ScreenStream 项目 https://github.com/dkrivoruchko/ScreenStream
+Android Platform-Tools https://developer.android.com/tools/releases/platform-tools
+主题色卡参考 seaborn https://seaborn.pydata.org/tutorial/color_palettes.html

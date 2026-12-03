@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="手机同屏" Manufacturer="PhoneStage" Language="2052" Codepage="936"
+           Version="1.0.4" UpgradeCode="3F435670-49E0-4E76-8707-3DD7A919F3F5">
+    <Package InstallerVersion="500" InstallScope="perMachine" InstallPrivileges="elevated"
+             SummaryCodepage="936" Compressed="yes" Description="手机同屏 v1.0.4 管理员安装程序" />
+    <MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="已安装较新的手机同屏。" />
+    <MediaTemplate EmbedCab="yes" />
+    <Property Id="ARPCOMMENTS" Value="ScreenStream 局域网投屏和多设备演示" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLPARENT" />
+    <Property Id="INSTALLPARENT" Secure="yes" />
+    <Property Id="INSTALLFOLDER" Secure="yes" />
+    <Property Id="MsiLogging" Value="voicewarmup" />
+    <Property Id="MSIRESTARTMANAGERCONTROL" Value="Disable" />
+    <Condition Message="此 MSI 仅支持管理员为所有用户安装。普通用户可使用桌面版 EXE。">ALLUSERS = 1</Condition>
+    <Icon Id="PhoneStageIcon" SourceFile="$(var.Brand)\PhoneStage.ico" />
+    <Property Id="ARPPRODUCTICON" Value="PhoneStageIcon" />
+    <WixVariable Id="WixUIBannerBmp" Value="$(var.Brand)\banner.bmp" />
+    <WixVariable Id="WixUIDialogBmp" Value="$(var.Brand)\welcome.bmp" />
+    <UIRef Id="PhoneStageInstallDir" />
+    <Property Id="SAVEDINSTALLFOLDER">
+      <RegistrySearch Id="ReadPreviousInstallPath" Root="HKLM" Key="Software\PhoneStage" Name="InstallPath" Type="raw" />
+    </Property>
+    <Property Id="SAVEDINSTALLPARENT">
+      <RegistrySearch Id="ReadPreviousInstallParent" Root="HKLM" Key="Software\PhoneStage" Name="InstallParent" Type="raw" />
+    </Property>
+    <Property Id="LEGACYUSERINSTALL" Secure="yes">
+      <RegistrySearch Id="ReadLegacyUserInstallPath" Root="HKCU" Key="Software\PhoneStage" Name="InstallPath" Type="raw" />
+    </Property>
+    <Condition Message="当前账户已装有旧版 MSI。请到 Windows 设置 → 应用 → 已安装的应用，卸载旧的「手机同屏」后重试。也可直接使用桌面版 EXE。">Installed OR NOT LEGACYUSERINSTALL</Condition>
+    <SetDirectory Id="INSTALLPARENT" Value="[SAVEDINSTALLPARENT]" Sequence="both">SAVEDINSTALLPARENT AND NOT INSTALLPARENT</SetDirectory>
+    <SetDirectory Id="INSTALLFOLDER" Value="[SAVEDINSTALLFOLDER]" Sequence="both">Installed AND SAVEDINSTALLFOLDER AND NOT INSTALLFOLDER</SetDirectory>
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="INSTALLPARENT" Name=".">
+          <Directory Id="INSTALLFOLDER" Name="手机同屏">
+            <Component Id="DesktopApplication" Guid="697E2CFE-6D5A-4430-8850-57A56F1D356A">
+              <File Id="MainExecutable" Source="$(var.Payload)\PhoneStage.exe" />
+              <RemoveFolder Id="RemoveInstallFolder" On="uninstall" />
+              <RegistryValue Root="HKLM" Key="Software\PhoneStage" Name="InstallPath"
+                             Value="[INSTALLFOLDER]" Type="string" KeyPath="yes" />
+              <RegistryValue Root="HKLM" Key="Software\PhoneStage" Name="InstallParent"
+                             Value="[INSTALLPARENT]" Type="string" />
+            </Component>
+            <Component Id="GettingStarted" Guid="B77F0808-D7D1-4547-9DFB-80B22976194B">
+              <File Source="$(var.Payload)\开始使用.txt" />
+              <RegistryValue Root="HKLM" Key="Software\PhoneStage" Name="HelpInstalled"
+                             Value="1" Type="integer" KeyPath="yes" />
+            </Component>
+            <Directory Id="PhonePackages" Name="安装包">
+              <Component Id="AndroidApplication" Guid="8B8C6AE7-DA3C-47A8-BBAD-8F76B35915AE">
+                <File Source="$(var.Payload)\ScreenStream-4.5.2.apk" />
+                <File Source="$(var.Payload)\ScreenStream-LICENSE.txt" />
+                <RemoveFolder Id="RemovePhonePackageFolder" On="uninstall" />
+                <RegistryValue Root="HKLM" Key="Software\PhoneStage" Name="AndroidPackage"
+                               Value="4.5.2" Type="string" KeyPath="yes" />
+              </Component>
+            </Directory>
+            <Directory Id="AdbDirectory" Name="adb">
+              <Component Id="AdbFiles" Guid="87A85C20-F9B3-4F86-9D95-B0539B7F303C">
+                <File Source="$(var.Payload)\adb.exe" />
+                <File Source="$(var.Payload)\AdbWinApi.dll" />
+                <File Source="$(var.Payload)\AdbWinUsbApi.dll" />
+                <File Source="$(var.Payload)\NOTICE.txt" />
+                <RemoveFolder Id="RemoveAdbFolder" On="uninstall" />
+                <RegistryValue Root="HKLM" Key="Software\PhoneStage" Name="AdbVersion"
+                               Value="37.0.1" Type="string" KeyPath="yes" />
+              </Component>
+            </Directory>
+          </Directory>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder" />
+      <Directory Id="DesktopFolder" />
+    </Directory>
+
+    <DirectoryRef Id="ProgramMenuFolder">
+      <Component Id="StartMenuShortcut" Guid="89553FA4-97E5-4D16-BEA4-1F7B52D65852">
+        <Shortcut Id="AppMenuLink" Name="手机同屏" Target="[INSTALLFOLDER]PhoneStage.exe" WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKMU" Key="Software\PhoneStage" Name="StartMenuShortcut"
+                       Value="1" Type="integer" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+    <DirectoryRef Id="DesktopFolder">
+      <Component Id="UserDesktopShortcut" Guid="D16D5F47-3291-4498-840D-8E75E73DA12C">
+        <Shortcut Id="AppDesktopLink" Name="手机同屏" Target="[INSTALLFOLDER]PhoneStage.exe" WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKMU" Key="Software\PhoneStage" Name="DesktopShortcut"
+                       Value="1" Type="integer" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <Feature Id="PhoneStage" Title="手机同屏" Level="1">
+      <ComponentRef Id="DesktopApplication" />
+      <ComponentRef Id="GettingStarted" />
+      <ComponentRef Id="AndroidApplication" />
+      <ComponentRef Id="AdbFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="UserDesktopShortcut" />
+    </Feature>
+  </Product>
+
+  <Fragment>
+    <UI Id="PhoneStageInstallDir">
+      <TextStyle Id="WixUI_Font_Normal" FaceName="Tahoma" Size="8" />
+      <TextStyle Id="WixUI_Font_Bigger" FaceName="Tahoma" Size="12" />
+      <TextStyle Id="WixUI_Font_Title" FaceName="Tahoma" Size="9" Bold="yes" />
+      <Property Id="DefaultUIFont" Value="WixUI_Font_Normal" />
+      <Property Id="WixUI_Mode" Value="InstallDir" />
+      <Property Id="ARPNOMODIFY" Value="1" />
+      <DialogRef Id="BrowseDlg" />
+      <DialogRef Id="DiskCostDlg" />
+      <DialogRef Id="ErrorDlg" />
+      <DialogRef Id="FatalError" />
+      <DialogRef Id="FilesInUse" />
+      <DialogRef Id="MsiRMFilesInUse" />
+      <DialogRef Id="PrepareDlg" />
+      <DialogRef Id="ProgressDlg" />
+      <DialogRef Id="ResumeDlg" />
+      <DialogRef Id="UserExit" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg">NOT Installed</Publish>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg">Installed AND PATCH</Publish>
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg">1</Publish>
+      <Publish Dialog="InstallDirDlg" Control="ChangeFolder" Property="_BrowseProperty" Value="[WIXUI_INSTALLDIR]" Order="1">1</Publish>
+      <Publish Dialog="InstallDirDlg" Control="ChangeFolder" Event="SpawnDialog" Value="BrowseDlg" Order="2">1</Publish>
+      <Publish Dialog="BrowseDlg" Control="OK" Event="DoAction" Value="WixUIValidatePath" Order="3">1</Publish>
+      <Publish Dialog="BrowseDlg" Control="OK" Event="SpawnDialog" Value="InvalidDirDlg" Order="4">WIXUI_INSTALLDIR_VALID &lt;&gt; "1"</Publish>
+      <Publish Dialog="InstallDirDlg" Control="Next" Event="SetTargetPath" Value="[WIXUI_INSTALLDIR]" Order="1">1</Publish>
+      <Publish Dialog="InstallDirDlg" Control="Next" Event="DoAction" Value="WixUIValidatePath" Order="2">1</Publish>
+      <Publish Dialog="InstallDirDlg" Control="Next" Event="SpawnDialog" Value="InvalidDirDlg" Order="3">WIXUI_INSTALLDIR_VALID &lt;&gt; "1"</Publish>
+      <Publish Dialog="InstallDirDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Order="4">WIXUI_INSTALLDIR_VALID = "1"</Publish>
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="InstallDirDlg" Order="1">NOT Installed</Publish>
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="MaintenanceTypeDlg" Order="2">Installed AND NOT PATCH</Publish>
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="2">Installed AND PATCH</Publish>
+      <Publish Dialog="MaintenanceWelcomeDlg" Control="Next" Event="NewDialog" Value="MaintenanceTypeDlg">1</Publish>
+      <Publish Dialog="MaintenanceTypeDlg" Control="Back" Event="NewDialog" Value="MaintenanceWelcomeDlg">1</Publish>
+      <Publish Dialog="MaintenanceTypeDlg" Control="RepairButton" Event="NewDialog" Value="VerifyReadyDlg">1</Publish>
+      <Publish Dialog="MaintenanceTypeDlg" Control="RemoveButton" Event="NewDialog" Value="VerifyReadyDlg">1</Publish>
+      <Publish Dialog="ExitDialog" Control="Finish" Event="EndDialog" Value="Return" Order="999">1</Publish>
+    </UI>
+    <UIRef Id="WixUI_Common" />
+  </Fragment>
+</Wix>

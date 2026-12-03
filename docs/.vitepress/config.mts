@@ -1,0 +1,24 @@
+import { defineConfig } from "vitepress";
+
+export default defineConfig({
+  lang: "zh-CN",
+  title: "手机同屏",
+  description: "把多台手机的画面放进同一个 Windows 演示窗口。",
+  base: "/phone-stage/",
+  head: [["link", { rel: "icon", type: "image/png", href: "/phone-stage/phone-stage.png" }]],
+  themeConfig: {
+    logo: "/phone-stage.png",
+    nav: [
+      { text: "使用指南", link: "/guide" },
+      { text: "下载中心", link: "https://msfpswlai.cn/downloads/" },
+      { text: "主站", link: "https://msfpswlai.cn/" },
+    ],
+    socialLinks: [
+      { icon: "github", link: "https://github.com/yinzhenCoder/phone-stage" },
+    ],
+    outline: { label: "本页内容" },
+    returnToTopLabel: "返回顶部",
+    darkModeSwitchLabel: "切换深色模式",
+    footer: { message: "手机同屏 · PhoneStage" },
+  },
+});
