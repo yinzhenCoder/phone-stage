@@ -1,6 +1,7 @@
 /bin/
 /PhoneStage.exe
 /node_modules/
+/macos/node_modules/
 /docs/.vitepress/cache/
 /docs/.vitepress/dist/
 *.log

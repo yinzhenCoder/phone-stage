@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'">
+  <title>手机同屏演示</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="stage.js"></script>
+</head>
+<body class="stage">
+  <header class="stage-controls">
+    <span>手机同屏演示</span>
+    <button id="fullscreen" title="F11 或 Control–Command–F">全屏</button>
+  </header>
+  <main id="stage-grid" aria-label="投屏画面"></main>
+  <p id="stage-empty">在控制窗口勾选要展示的画面。</p>
+</body>
+</html>

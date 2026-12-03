@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'">
+  <title>手机同屏</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="control.js"></script>
+</head>
+<body class="controller">
+  <main class="control-panel">
+    <header class="page-header">
+      <h1>手机同屏</h1>
+      <button id="launch" class="primary" disabled>打开演示窗口</button>
+    </header>
+    <section class="panel input-panel" aria-labelledby="stream-heading">
+      <h2 id="stream-heading">添加安卓画面</h2>
+      <form id="stream-form">
+        <label for="address">ScreenStream 观看地址</label>
+        <div class="stream-actions">
+          <input id="address" list="history" spellcheck="false" autocomplete="off" placeholder="例如 192.168.1.52:8080">
+          <datalist id="history"></datalist>
+          <button class="primary" type="submit">快速新增</button>
+          <button id="watch" type="button">打开观看页</button>
+          <button id="capture" type="button">选择投屏窗口</button>
+        </div>
+      </form>
+      <div class="tools">
+        <button id="install">USB 快速安装 ScreenStream</button>
+        <button id="identify">识别手机 IP</button>
+        <button id="get-apk">获取 ScreenStream</button>
+      </div>
+      <p id="status" class="feedback" role="status">在手机上开启 ScreenStream 的局域网共享，再输入观看地址。</p>
+    </section>
+    <details id="debug" class="panel debug-panel">
+      <summary>安卓调试投屏</summary>
+      <div class="debug-fields">
+        <label>IP:端口 <input id="endpoint" placeholder="留空自动发现" spellcheck="false" autocomplete="off"></label>
+        <label>配对码 <input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></label>
+      </div>
+      <div class="tools">
+        <button id="usb">USB 投屏</button>
+        <button id="pair">无线配对并投屏</button>
+        <button id="reconnect">已配对，直接连</button>
+        <button id="choose-adb">选择 ADB</button>
+        <button id="choose-scrcpy">选择 scrcpy</button>
+      </div>
+      <p id="debug-status" class="feedback" role="status">用配对弹窗里的端口配对，用无线调试主页的端口重新连接。</p>
+    </details>
+    <section class="panel sources-panel" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">演示来源</h2>
+      <div class="table-area">
+        <table>
+          <thead>
+            <tr><th scope="col">展示</th><th scope="col">角色标签</th><th scope="col">来源</th><th scope="col">状态</th><th scope="col">颜色</th><th scope="col">顺序</th></tr>
+          </thead>
+          <tbody id="sources"></tbody>
+        </table>
+        <p id="empty-sources">添加观看地址后，手机画面会出现在这里。</p>
+      </div>
+      <div class="display-settings">
+        <label>标签字号 <input id="font-size" type="number" min="10" max="42" step="1" value="13"></label>
+        <label>色卡 <select id="palette"><option>深柔</option><option>柔和</option><option>浅柔</option><option>自定义</option></select></label>
+        <button id="edit-palette">编辑色卡</button>
+        <span id="save-status" class="feedback" role="status"></span>
+      </div>
+    </section>
+  </main>
+  <dialog id="picker">
+    <form method="dialog">
+      <h2 id="picker-title"></h2>
+      <select id="picker-items" size="5" aria-labelledby="picker-title"></select>
+      <div class="dialog-actions">
+        <button value="cancel">取消</button>
+        <button class="primary" value="select">选择</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="custom-colors">
+    <form method="dialog">
+      <h2>自定义色卡</h2>
+      <div id="swatches"></div>
+      <div class="dialog-actions">
+        <button value="cancel">取消</button>
+        <button class="primary" value="save">应用色卡</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

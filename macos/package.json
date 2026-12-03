@@ -1,0 +1,17 @@
+{
+  "name": "phone-stage-macos",
+  "productName": "PhoneStage",
+  "version": "1.0.4",
+  "description": "多台安卓设备的同屏演示工具",
+  "private": true,
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.6.0"
+  }
+}
