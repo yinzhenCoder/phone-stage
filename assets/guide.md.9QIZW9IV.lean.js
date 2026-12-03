@@ -1,0 +1,1 @@
+import{_ as a,o as t,c as r,a0 as o}from"./chunks/framework.BsQaXSmV.js";const _=JSON.parse('{"title":"使用指南","description":"","frontmatter":{},"headers":[],"relativePath":"guide.md","filePath":"guide.md"}'),i={name:"guide.md"};function n(l,e,h,d,s,c){return t(),r("div",null,[...e[0]||(e[0]=[o("",11)])])}const u=a(i,[["render",n]]);export{_ as __pageData,u as default};
