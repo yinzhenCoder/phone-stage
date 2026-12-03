@@ -2,7 +2,7 @@
 
 手机同屏是一个 Windows 演示工具。它把多台安卓设备的 ScreenStream 画面和已打开的投屏窗口排在一个演示窗口里。每路可以设置角色名和标签颜色，调整顺序后可按 F11 全屏。
 
-- [产品页和使用指南](https://msfpswlai.cn/phone-stage/)
+- [产品页和使用指南](https://sjtp.msfpswlai.cn/)
 - [下载 Windows 桌面安装版](https://downloads.msfpswlai.cn/phone-stage/latest/PhoneStage-Desktop-Setup.exe)
 - [GitHub 发布页](https://github.com/yinzhenCoder/phone-stage/releases/latest)
 
@@ -32,7 +32,7 @@
 
 ## 构建产品文档
 
-使用 Node.js 24 或更高版本。VitePress 默认部署到 `/phone-stage/`。
+使用 Node.js 24 或更高版本。VitePress 默认从 `sjtp.msfpswlai.cn` 的根路径提供站点。
 
 ```sh
 npm ci
@@ -41,4 +41,4 @@ npm run docs:build
 
 生成的静态文件在 `docs/.vitepress/dist/`。
 
-发布 GitHub Pages 时，设置 `PHONE_STAGE_GITHUB_PAGES=1` 后运行同一构建命令。GitHub Pages 的下载按钮读取 GitHub Release。
+发布 GitHub Pages 时，设置 `PHONE_STAGE_GITHUB_PAGES=1` 后运行同一构建命令。该构建使用 `/phone-stage/` 路径，下载按钮指向 GitHub Release。

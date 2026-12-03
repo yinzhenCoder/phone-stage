@@ -1,13 +1,14 @@
 import { defineConfig } from "vitepress";
 
 const githubPages = process.env.PHONE_STAGE_GITHUB_PAGES === "1";
+const base = githubPages ? "/phone-stage/" : "/";
 
 export default defineConfig({
   lang: "zh-CN",
   title: "手机同屏",
   description: "把多台手机的画面放进同一个 Windows 演示窗口。",
-  base: "/phone-stage/",
-  head: [["link", { rel: "icon", type: "image/png", href: "/phone-stage/phone-stage.png" }]],
+  base,
+  head: [["link", { rel: "icon", type: "image/png", href: `${base}phone-stage.png` }]],
   transformPageData({ relativePath, frontmatter }) {
     if (githubPages && relativePath === "index.md") {
       frontmatter.hero.actions[0].link =
