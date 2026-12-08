@@ -8,7 +8,17 @@ export default defineConfig({
   title: "手机同屏",
   description: "把多台手机的画面放进同一个 Windows 演示窗口。",
   base,
-  head: [["link", { rel: "icon", type: "image/png", href: `${base}phone-stage.png` }]],
+  head: [
+    ["link", { rel: "icon", type: "image/png", href: `${base}phone-stage.png` }],
+    [
+      "script",
+      {
+        defer: "",
+        src: "https://analytics.msfpswlai.cn/script.js",
+        "data-website-id": "0cfcb149-4159-457d-95e1-a08e262617ab",
+      },
+    ],
+  ],
   transformPageData({ relativePath, frontmatter }) {
     if (githubPages && relativePath === "index.md") {
       frontmatter.hero.actions[0].link =
